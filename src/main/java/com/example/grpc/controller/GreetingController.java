@@ -9,20 +9,21 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/greet")
 public class GreetingController {
 
-    @Autowired
-    private GreetingClient greetingClient;
+  @Autowired
+  private GreetingClient greetingClient;
 
-    @GetMapping("/{name}")
-    public String greet(@PathVariable String name, HttpServletRequest httpServletRequest) {
-        return greetingClient.sendGreeting(name, httpServletRequest);
-    }
+  @GetMapping("/{name}")
+  public String greet(@PathVariable String name, HttpServletRequest httpServletRequest) {
+    return greetingClient.sendGreeting(name, httpServletRequest);
+  }
 
-    @GetMapping("/personalized")
-    public String greetPersonalized(
-            @RequestParam String firstName,
-            @RequestParam String lastName,
-            @RequestParam(defaultValue = "") String title,
-            HttpServletRequest httpServletRequest) {
-        return greetingClient.sendPersonalizedGreeting(firstName, lastName, title, httpServletRequest);
-    }
+  @GetMapping("/personalized")
+  public String greetPersonalized(
+    @RequestParam String firstName,
+    @RequestParam String lastName,
+    @RequestParam(defaultValue = "") String title,
+    HttpServletRequest httpServletRequest) {
+    return greetingClient.sendPersonalizedGreeting(firstName, lastName, title, httpServletRequest);
+  }
+    
 }

@@ -1,0 +1,137 @@
+syntax = "proto3";
+
+package com.aidtaas.mobius.service;
+
+option java_package = "com.aidtaas.mobius.service.grpc";
+option java_outer_classname = "BrickServiceProto";
+option java_multiple_files = true;
+
+import "google/protobuf/struct.proto";
+
+// ─── Enums ───────────────────────────────────────────────
+
+enum Color {
+  COLOR_UNSPECIFIED = 0;
+  RED = 1;
+  GREEN = 2;
+  BLUE = 3;
+  YELLOW = 4;
+  ORANGE = 5;
+  PURPLE = 6;
+  PINK = 7;
+  WHITE = 8;
+  BLACK = 9;
+}
+
+enum HandlerType {
+  HANDLER_TYPE_UNSPECIFIED = 0;
+  API = 1;
+  TERRAFORM = 2;
+  SHELL = 3;
+  ANSIBLE = 4;
+  PYTHON = 5;
+  ML = 6;
+  INFRA = 7;
+  ETL_SOURCE = 8;
+  ETL_TRANSFORM = 9;
+  ETL_SINK = 10;
+  LLM = 11;
+}
+
+// ─── InfraPipelineDto ────────────────────────────────────
+
+message InfraPipelineDto {
+  string api_version = 1;
+  string kind = 2;
+  Metadata metadata = 3;
+  Spec spec = 4;
+
+  message Metadata {
+    string generate_name = 1;
+    map<string, google.protobuf.Value> additional_fields = 2;  // @JsonAnyGetter/Setter
+  }
+
+  message Spec {
+    string service_account_name = 1;
+    Arguments arguments = 2;
+    string entrypoint = 3;
+    repeated Template templates = 4;
+    map<string, google.protobuf.Value> additional_fields = 5;  // @JsonAnyGetter/Setter
+
+    message Arguments {
+      repeated Parameter parameters = 1;
+
+      message Parameter {
+        string name = 1;
+        string value = 2;
+      }
+    }
+
+    message Template {
+      string name = 1;
+      repeated StepList steps = 2;   // List<List<Step>> — inner list wrapped in message
+      Resource resource = 3;
+
+      message StepList {
+        repeated Step steps = 1;
+      }
+
+      message Step {
+        string name = 1;
+        TemplateRef template_ref = 2;
+
+        message TemplateRef {
+          string name = 1;
+          string template = 2;
+        }
+      }
+
+      message Resource {
+        string action = 1;
+        string manifest = 2;
+      }
+    }
+  }
+}
+
+// ─── StringSet (for Map<Color, Set<String>> tags) ────────
+
+message StringSet {
+  repeated string values = 1;
+}
+
+message Tags {
+  repeated string red = 1;
+  repeated string green = 2;
+  repeated string blue = 3;
+  repeated string yellow = 4;
+  repeated string orange = 5;
+  repeated string purple = 6;
+  repeated string pink = 7;
+  repeated string white = 8;
+  repeated string black = 9;
+}
+
+// ─── Brick ───────────────────────────────────────────────
+
+message BrickDto {
+  string brick_id = 1;
+  int32 draft_version = 2;
+  string name = 3;
+  string description = 4;
+  string brick_config_id = 5;
+  google.protobuf.Struct json_input = 6;
+  InfraPipelineDto infra_template = 7;
+  HandlerType handler_type = 8;
+  Tags tags = 9;
+  repeated string universes = 10;
+  string icon = 11;
+  map<string, google.protobuf.Value> additional_meta_data = 12;
+  string thumbnail = 13;
+  string category = 14;
+  repeated string categories = 15;
+}
+
+service BrickService {
+  rpc saveBrick(BrickDto) returns (BrickDto) {}
+}

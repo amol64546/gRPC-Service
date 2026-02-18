@@ -9,8 +9,8 @@ grpc:
   server:
     port: 9091
 #    enable-reflection: true
-    grpc-web:
-      enabled: true
+#    grpc-web:
+#      enabled: true
   client:
     greeting-service:
       address: 'static://localhost:9091'
