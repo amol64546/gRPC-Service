@@ -11,14 +11,19 @@ import net.devh.boot.grpc.server.service.GrpcService;
 @Slf4j
 public class BrickServiceImpl extends BrickServiceGrpc.BrickServiceImplBase {
 
+//  private final ObjectMapper objectMapper;
+
   @Override
   public void saveBrick(BrickDto request, StreamObserver<BrickDto> responseObserver) {
     log.info("Received saveBrick request: {}", request);
 
-    BrickDto response = BrickDto.newBuilder()
-        .build();
+//    BrickDto brickDto = objectMapper.convertValue(request, BrickDto.class);
+//    log.info("Converted request to BrickDto: {}", brickDto);
 
-    responseObserver.onNext(response);
+//    BrickDto response = BrickDto.newBuilder()
+//        .build();
+
+    responseObserver.onNext(request);
     responseObserver.onCompleted();
   }
 }

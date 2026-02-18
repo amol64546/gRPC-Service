@@ -101,15 +101,15 @@ message StringSet {
 }
 
 message Tags {
-  repeated string red = 1;
-  repeated string green = 2;
-  repeated string blue = 3;
-  repeated string yellow = 4;
-  repeated string orange = 5;
-  repeated string purple = 6;
-  repeated string pink = 7;
-  repeated string white = 8;
-  repeated string black = 9;
+  repeated string RED = 1;
+  repeated string GREEN = 2;
+  repeated string BLUE = 3;
+  repeated string YELLOW = 4;
+  repeated string ORANGE = 5;
+  repeated string PURPLE = 6;
+  repeated string PINK = 7;
+  repeated string WHITE = 8;
+  repeated string BLACK = 9;
 }
 
 // ─── Brick ───────────────────────────────────────────────
